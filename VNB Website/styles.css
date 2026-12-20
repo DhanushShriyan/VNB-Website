@@ -1169,13 +1169,12 @@ body { background: var(--paper); color: var(--ink); }
   z-index: 0;
   width: 43%;
   overflow: hidden;
-  background-image: linear-gradient(90deg,#fffefa 0%,rgba(255,254,250,.25) 28%,rgba(14,38,40,.04) 100%),var(--catalog-image);
-  background-position: center;
-  background-size: cover;
+  background: #dce8e3;
   clip-path: polygon(18% 0,100% 0,100% 100%,0 100%);
   transform: scale(1.015);
   transition: transform .7s cubic-bezier(.2,.75,.2,1), filter .45s ease;
 }
+.catalog-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .catalog-photo::after {
   position: absolute;
   inset: 0;
@@ -1196,4 +1195,6 @@ body { background: var(--paper); color: var(--ink); }
   .catalog-grid article h3 { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .catalog-photo { transition: none!important; } }
+.catalog-grid article.reveal { opacity: 1; transform: none; }
+.catalog-grid article.reveal:hover { transform: translateY(-4px); }
 
