@@ -106,6 +106,37 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('in-view'));
 }
 
+// Let visitors open the hero window and explore the glass reflection.
+const heroPortal = document.querySelector('.hero-portal');
+const portalSash = document.querySelector('.portal-sash');
+if (portalSash) {
+  portalSash.addEventListener('click', () => {
+    const opened = portalSash.getAttribute('aria-pressed') !== 'true';
+    portalSash.setAttribute('aria-pressed', String(opened));
+    portalSash.setAttribute('aria-label', opened ? 'Slide the right window panel closed' : 'Slide the right window panel open');
+    portalSash.querySelector('.sash-sr-label').textContent = opened ? 'Close the window' : 'Open the window';
+  });
+}
+
+if (heroPortal && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let pointerFrame = 0;
+  heroPortal.addEventListener('pointermove', (event) => {
+    if (pointerFrame) return;
+    pointerFrame = window.requestAnimationFrame(() => {
+      const bounds = heroPortal.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+      heroPortal.style.setProperty('--pointer-x', x.toFixed(3));
+      heroPortal.style.setProperty('--pointer-y', y.toFixed(3));
+      pointerFrame = 0;
+    });
+  });
+  heroPortal.addEventListener('pointerleave', () => {
+    heroPortal.style.setProperty('--pointer-x', '0');
+    heroPortal.style.setProperty('--pointer-y', '0');
+  });
+}
+
 const quoteForm = document.querySelector('#quote-form');
 quoteForm.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -147,3 +178,4 @@ dialogQuote.addEventListener('click', () => productDialog.close());
 productDialog.addEventListener('click', (event) => {
   if (event.target === productDialog) productDialog.close();
 });
+
