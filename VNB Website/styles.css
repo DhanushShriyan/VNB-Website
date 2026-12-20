@@ -1198,3 +1198,7 @@ body { background: var(--paper); color: var(--ink); }
 .catalog-grid article.reveal { opacity: 1; transform: none; }
 .catalog-grid article.reveal:hover { transform: translateY(-4px); }
 
+
+.catalog-grid article > :not(.catalog-photo) { position: relative; z-index: 2; }
+.catalog-grid .catalog-view { z-index: 3; }
+.catalog-photo { z-index: 1; }
