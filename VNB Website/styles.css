@@ -984,6 +984,22 @@ body { background: var(--paper); color: var(--ink); }
   transition: transform .9s cubic-bezier(.2,.75,.2,1), filter .6s ease;
 }
 .portal-sash:hover { filter: brightness(1.06); }
+.portal-sash::after {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  padding: 9px 11px;
+  border-radius: 999px;
+  background: rgba(23,50,56,.88);
+  color: #fff;
+  content: 'DRAG TO OPEN  ↗';
+  font: 700 7px/1 var(--mono);
+  letter-spacing: .1em;
+  white-space: nowrap;
+  opacity: .94;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.portal-sash[aria-pressed="true"]::after { opacity: 0; transform: translateX(10px); }
 .portal-sash[aria-pressed="true"] { transform: translateX(96%); }
 .sash-grip {
   position: absolute;
@@ -1020,6 +1036,6 @@ body { background: var(--paper); color: var(--ink); }
 .product-card:nth-child(2) .product-image::before { border-radius: 48% 48% 0 0; }
 .product-card:nth-child(3) .product-image::before { left: 12%; right: 12%; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-portal .portal-backdrop, .hero-portal .portal-window, .portal-sash, .product-image::before { transition: none!important; }
+  .hero-portal .portal-backdrop, .hero-portal .portal-window, .portal-sash, .portal-sash::after, .product-image::before { transition: none!important; }
 }
 
