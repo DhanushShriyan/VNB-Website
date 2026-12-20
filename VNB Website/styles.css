@@ -1148,3 +1148,52 @@ body { background: var(--paper); color: var(--ink); }
   .catalog-illustration::before, .catalog-illustration::after { transition: none!important; }
 }
 
+/* Product tiles use architectural photography as their visual anchor. */
+.catalog-grid article {
+  min-height: 224px;
+  padding: 24px 22px;
+  border-radius: 16px;
+  background: #fffefa;
+}
+.catalog-grid article > span:not(.catalog-photo),
+.catalog-grid article h3,
+.catalog-grid article p,
+.catalog-grid .catalog-view {
+  max-width: 61%;
+}
+.catalog-grid article > span:not(.catalog-photo) { color: #47768d; }
+.catalog-grid .catalog-view { position: relative; z-index: 2; }
+.catalog-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 0;
+  width: 43%;
+  overflow: hidden;
+  background-image: linear-gradient(90deg,#fffefa 0%,rgba(255,254,250,.25) 28%,rgba(14,38,40,.04) 100%),var(--catalog-image);
+  background-position: center;
+  background-size: cover;
+  clip-path: polygon(18% 0,100% 0,100% 100%,0 100%);
+  transform: scale(1.015);
+  transition: transform .7s cubic-bezier(.2,.75,.2,1), filter .45s ease;
+}
+.catalog-photo::after {
+  position: absolute;
+  inset: 0;
+  border-left: 1px solid rgba(255,255,255,.68);
+  background: linear-gradient(135deg,rgba(207,229,219,.1),transparent 45%,rgba(14,38,40,.23));
+  content: '';
+}
+.catalog-grid article:hover .catalog-photo { filter: saturate(1.08); transform: scale(1.07); }
+@media (max-width: 760px) {
+  .catalog-grid article { min-height: 212px; }
+  .catalog-photo { width: 41%; }
+  .catalog-grid article > span:not(.catalog-photo),.catalog-grid article h3,.catalog-grid article p,.catalog-grid .catalog-view { max-width: 63%; }
+}
+@media (max-width: 420px) {
+  .catalog-grid article { min-height: 205px; padding: 20px 16px; }
+  .catalog-photo { width: 40%; opacity: .9; }
+  .catalog-grid article > span:not(.catalog-photo),.catalog-grid article h3,.catalog-grid article p,.catalog-grid .catalog-view { max-width: 65%; }
+  .catalog-grid article h3 { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .catalog-photo { transition: none!important; } }
+
