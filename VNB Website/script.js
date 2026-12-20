@@ -159,6 +159,30 @@ const dialogTitle = document.querySelector('#dialog-title');
 const dialogDescription = document.querySelector('.dialog-description');
 const dialogQuote = document.querySelector('.dialog-quote');
 document.querySelectorAll('.catalog-grid article').forEach((card) => {
+  const productName = card.querySelector('h3').textContent.toLowerCase();
+  const illustrationType = /arched|round/.test(productName) ? 'arched'
+    : /louver/.test(productName) ? 'louver'
+    : /corner|bay/.test(productName) ? 'bay'
+    : /mesh/.test(productName) ? 'mesh'
+    : /4 track/.test(productName) ? 'track-four'
+    : /3 track/.test(productName) ? 'track-three'
+    : /2 track/.test(productName) ? 'track-two'
+    : /vertical sliding/.test(productName) ? 'vertical'
+    : /ventilation|bathroom/.test(productName) ? 'vent'
+    : /top hung|tilt and turn/.test(productName) ? 'tilt'
+    : /casement|georgian bar/.test(productName) ? 'casement'
+    : /french|georgian/.test(productName) ? 'french'
+    : /sliding & folding/.test(productName) ? 'folding'
+    : /office partition/.test(productName) ? 'partition'
+    : /aluminium/.test(productName) ? 'slim'
+    : /fixed/.test(productName) ? 'fixed'
+    : card.dataset.category === 'door' ? 'door' : 'custom';
+  const illustration = document.createElement('span');
+  illustration.className = `catalog-illustration art-${illustrationType}`;
+  illustration.setAttribute('aria-hidden', 'true');
+  illustration.innerHTML = '<span></span><span></span><span></span><span></span>';
+  card.prepend(illustration);
+
   const viewButton = document.createElement('button');
   viewButton.type = 'button';
   viewButton.className = 'catalog-view';
