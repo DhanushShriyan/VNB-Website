@@ -158,30 +158,19 @@ const productDialog = document.querySelector('.product-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogDescription = document.querySelector('.dialog-description');
 const dialogQuote = document.querySelector('.dialog-quote');
-document.querySelectorAll('.catalog-grid article').forEach((card) => {
-  const productName = card.querySelector('h3').textContent.toLowerCase();
-  const illustrationType = /arched|round/.test(productName) ? 'arched'
-    : /louver/.test(productName) ? 'louver'
-    : /corner|bay/.test(productName) ? 'bay'
-    : /mesh/.test(productName) ? 'mesh'
-    : /4 track/.test(productName) ? 'track-four'
-    : /3 track/.test(productName) ? 'track-three'
-    : /2 track/.test(productName) ? 'track-two'
-    : /vertical sliding/.test(productName) ? 'vertical'
-    : /ventilation|bathroom/.test(productName) ? 'vent'
-    : /top hung|tilt and turn/.test(productName) ? 'tilt'
-    : /casement|georgian bar/.test(productName) ? 'casement'
-    : /french|georgian/.test(productName) ? 'french'
-    : /sliding & folding/.test(productName) ? 'folding'
-    : /office partition/.test(productName) ? 'partition'
-    : /aluminium/.test(productName) ? 'slim'
-    : /fixed/.test(productName) ? 'fixed'
-    : card.dataset.category === 'door' ? 'door' : 'custom';
-  const illustration = document.createElement('span');
-  illustration.className = `catalog-illustration art-${illustrationType}`;
-  illustration.setAttribute('aria-hidden', 'true');
-  illustration.innerHTML = '<span></span><span></span><span></span><span></span>';
-  card.prepend(illustration);
+const catalogPhotos = [
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=82',
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82',
+  'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=82',
+  'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=82',
+  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=82'
+];
+document.querySelectorAll('.catalog-grid article').forEach((card, index) => {
+  const photo = document.createElement('span');
+  photo.className = 'catalog-photo';
+  photo.setAttribute('aria-hidden', 'true');
+  photo.style.setProperty('--catalog-image', `url("${catalogPhotos[index % catalogPhotos.length]}")`);
+  card.prepend(photo);
 
   const viewButton = document.createElement('button');
   viewButton.type = 'button';
