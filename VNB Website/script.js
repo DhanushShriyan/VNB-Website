@@ -169,7 +169,12 @@ document.querySelectorAll('.catalog-grid article').forEach((card, index) => {
   const photo = document.createElement('span');
   photo.className = 'catalog-photo';
   photo.setAttribute('aria-hidden', 'true');
-  photo.style.setProperty('--catalog-image', `url("${catalogPhotos[index % catalogPhotos.length]}")`);
+  const image = document.createElement('img');
+  image.src = catalogPhotos[index % catalogPhotos.length];
+  image.alt = '';
+  image.loading = index < 3 ? 'eager' : 'lazy';
+  image.decoding = 'async';
+  photo.append(image);
   card.prepend(photo);
 
   const viewButton = document.createElement('button');
