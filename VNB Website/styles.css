@@ -1232,3 +1232,12 @@ body { background: var(--paper); color: var(--ink); }
 .catalog-grid .catalog-view { transition: color .25s ease, transform .25s cubic-bezier(.2,.75,.2,1); }
 .catalog-grid article:hover .catalog-view, .catalog-grid article:focus-within .catalog-view { color: #247f9e; transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .catalog-grid article::before, .catalog-grid .catalog-view { transition: none; } }
+
+/* Keep the footer brand and social controls compact and aligned. */
+.footer-main .footer-brand > .brand { display: inline-flex; width: fit-content; max-width: 100%; margin: 0 0 15px; padding: 8px 13px; border-radius: 12px; background: #f3f1ea; box-shadow: none; }
+.footer-main .footer-brand .footer-logo { width: 148px; height: 46px; }
+.footer-main .footer-brand p { margin: 0; line-height: 1.65; }
+.footer-main .footer-hours { margin: 14px 0 18px; font-size: 8px; line-height: 1.45; }
+.footer-main .social-links { display: flex; align-items: center; gap: 10px; }
+.footer-main .social-links > a { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; margin: 0; line-height: 1; }
+@media (max-width: 420px) { .footer-main { gap: 30px; } .footer-main .footer-brand > .brand { margin-bottom: 13px; } }
